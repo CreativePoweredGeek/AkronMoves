@@ -12,12 +12,11 @@
             <source media="(max-width:992px)" srcset="{layout:tablet_header_image}">
             <img src="{layout:desktop_header_image}" alt="Flowers" class="img-fluid">
         </picture>
-        <div class="container-fluid d-flex h-100 mt-3 home-content">
-            <div class="row h-100 w-100 align-items-center my-auto">
-                <div class="col-12 col-md-10 col-lg-8 mx-auto text-center text-white">
+        <div class="container-fluid mt-3 pb-5">
+            <div class="row h-100 align-items-center my-auto">
+                <div class="col-12 col-md-10 col-lg-6 mx-auto text-center text-white pb-lg-5">
                     <h1 class="text-center display-5 text-white lh-sm">{layout:main_head}</h1>
-                    <p class="">For 25 years, we've inspired our community through movement. With your support, we're expanding that impact year-round through Akron Moves, creating opportunities for people of all ages and abilities across Greater Akron.
-Whether you'd like to make a one-time donation, establish a lasting legacy, or pledge your support over time, we've made giving simple. Choose the option that works best for you.</p>
+                    <p class="">For 25 years, we’ve inspired our community through movement. With your support, we’re expanding that impact year-round through Akron Moves, creating opportunities for people of all ages and abilities across Greater Akron.</p>
                     <a href="{site_url}donate/" class="btn btn-primary btn-lg rounded-pill donate mt-3">Donate</a>
                 </div>
             </div>
@@ -27,14 +26,18 @@ Whether you'd like to make a one-time donation, establish a lasting legacy, or p
 <div class="container-fluid py-5">
     <div class="row">
         <div class="col-12 col-md-10 col-xl-9 mx-auto">
+
+
             <div class="fs-4 headline-font text-center my-3">
                 Your Investment Fuels a <span class="text-primary">Healthier Greater Akron.</span>
             </div>
             <div class="fs-3 headline-font text-center my-3">
                 $2.5 Million Campaign Goal
             </div>
-            <div class="w-100 rounded-pill bg-secondary" style="height:36px">
-                <div class="bg-primary w-75 rounded-start-pill"  style="height:36px"></div>
+            <div class="w-100 progress rounded-pill bg-secondary position-relative" style="min-height:36px">
+                <div class="bg-primary progress-bar progress-bar-striped progress-bar-animated rounded-start-pill align-items-center position-absolute text-white text-center"  style="height:36px;width:{layout:percentage};">
+                    <strong>{layout:percentage}</strong>
+                </div>
             </div>
             <div class="fs-3 headline-font text-center my-3">
                 {layout:current_giving}

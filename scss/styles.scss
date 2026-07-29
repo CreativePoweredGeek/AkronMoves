@@ -18,11 +18,14 @@ html, body {
 .max_page_width {
     max-width:1800px;
 }
-.donate {
+.btn-primary, .donate {
     font-weight:900;
     font-style: italic;
     color: white;
     text-transform: uppercase;
+    border: 3px solid white;
+    padding:12px 24px;
+    font-size: 16px;
 }
 .bg-light {
     background-color: $light;
