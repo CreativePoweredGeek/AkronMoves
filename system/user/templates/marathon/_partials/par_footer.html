@@ -1,0 +1,46 @@
+<footer>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-7 col-md-4 col-xl-2 mx-auto"> <!--LOGO & POSITIONING -->
+                {if layout:footer_logo !=""}
+                <img src="{layout:footer_logo}" class="img-fluid mb-3"
+                    alt="Porchlyt - Lighting the way for people, places and progress"
+                    title="{layout:footer_logo_title}">
+                {if:else}<div class="fs-3">{site_name}</div>{/if}
+            </div>
+            {!--<div class="col-12 mt-3 text-center fs-4">
+                {layout:positioning}
+            </div>--}
+        </div>
+    </div>
+    <div class="container-fluid bg-primary py-5 text-white">
+        <div class="row">
+            <div class="col-12 text-center text-white fs-5 mb-5">
+                <address>
+                    {layout:address}
+                </address>
+                <ul class="nav justify-content-center mt-3">
+                    {layout:social}
+                </ul>
+            </div>
+
+
+            <div class="col-12 text-center text-white">
+                <p class="">
+                    {layout:footer_menu_1}
+                </p>
+                <p>
+                    <a href="{site_url}sitemap.xml" class="link-secondary" target="_blank">XML Sitemap</a> |
+                    {layout:footer_menu_2}
+                </p>
+                <p class="mt-5">{layout:copyright}</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="container-fluid">
+    <div class="row bg-white align-items-center rounded-1 justify-content-center">
+        {layout:affiliations}
+    </div>
+</div>
