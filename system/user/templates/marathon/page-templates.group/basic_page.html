@@ -9,13 +9,10 @@
 {layout:set name="entry_id"}{entry_id}{/layout:set}
 {if desktop_image !=""} 
     {layout:set name="desktop_header_image"}{desktop_image:Desktop}{/layout:set}{!--xl, xxl--}
-{if:else} 
-    {layout:set name="desktop_header_image"}{site_url}assets/images/default-dt.webp{/layout:set}{!--xl, xxl--}
 {/if}
 {if tablet_image !=""} 
     {layout:set name="tablet_header_image"}{tablet_image}{/layout:set} {!--md,lg--}
-{if:else} 
-    {layout:set name="tablet_header_image"}{desktop_image:Tablet}{/layout:set}{!--xl, xxl--}
+
 {/if}
 
 {if smartphone_image !=""} 

@@ -1,0 +1,16 @@
+$dark: #002d74;
+$secondary: #77787b;
+$primary: #00aeef;
+$light: #e7f6fd;
+
+
+//Remap BS Colors 
+$theme-colors: (
+  primary: $primary,
+  secondary: $secondary,
+  dark: $dark,
+  light: $light
+);
+ 
+$headline-font:"Figtree", sans-serif;
+$body-font:"Figtree", sans-serif;

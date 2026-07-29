@@ -1,5 +1,5 @@
 {layout="_layouts/_homepage_layout"}
-{exp:channel:entries channel="global_content" entry_id="1" status="open" disable="categories|member_data|pagination|relationships" cache="no" refresh="60" cache_prefix="global"} 
+{exp:channel:entries channel="global_content" entry_id="6" status="open" dynamic="no" disable="categories|member_data|pagination|relationships" cache="no" refresh="60" cache_prefix="global"} 
 {if no_results}NOTHING{/if}
 {par_global_content}
 {/exp:channel:entries}
@@ -9,7 +9,7 @@
   {/if}
 
 {if desktop_image !=""} 
-    {layout:set name="desktop_header_image"}{desktop_image:Desktop}{/layout:set}{!--xl, xxl--}
+    {layout:set name="desktop_header_image"}{desktop_image}{/layout:set}{!--xl, xxl--}
 {if:else} 
     {layout:set name="desktop_header_image"}{site_url}assets/images/default-dt.webp{/layout:set}{!--xl, xxl--}
 {/if}

@@ -1,18 +1,43 @@
 {layout="_layouts/_page_wrapper"} 
-<header class="container-fluid position-relative max_page_width p-0 mb-5 mx-auto">
+<div class="container-fluid">
+    <div class="row g-0 bg-white">
+        <div class="col-7 col-md-4 col-xl-2 mx-auto">
+            {if segment_1 !=""}
+            <a href="{site_url}" aria-describedby="returns to homepage"
+                aria-label="Click here to go to the Homepage"><img src="{layout:head_logo}"
+                    alt="Akron Moves Akron Marathon Charitable Corporation Logo" class="img-fluid"></a>
+            {if:else}
+            <img src="{layout:head_logo}" alt="Akron Moves Akron Marathon Charitable Corporation Logo"
+                class="img-fluid">
+            {/if}
+        </div>
+    </div>
+</div>
+<header class="container-fluid position-relative max_page_width p-0 mx-auto">
+    {if '{layout:desktop_header_image}' != ''}
         <picture>
             <source media="(max-width:576px)" srcset="{layout:smartphone_header_image}">
             <source media="(max-width:768px)" srcset="{layout:tablet_header_image}">
             <source media="(max-width:992px)" srcset="{layout:tablet_header_image}">
-            <img src="{layout:desktop_header_image}" alt="Flowers" style="height:100% !important;overflow-y:hidden;object-fit:cover;object-position: 50%; width:100%">
+            <img src="{layout:desktop_header_image}" alt="Flowers"
+                style="height:100% !important;overflow-y:hidden;object-fit:cover;object-position: 50%; width:100%">
         </picture>
         <div class="container-fluid position-absolute h-100 top-0">
             <div class="row h-100 align-items-center">
-                    <div class="col-11 col-md-9 col-lg-8 mx-auto py-5 text-center">
-                        <h1 class="text-center display-5 text-white">{layout:main_head}</h1>
-                    </div>
+                <div class="col-11 col-md-9 col-lg-8 mx-auto py-5 text-center">
+                    <h1 class="text-center display-5 text-white">{layout:main_head}</h1>
+                </div>
             </div>
         </div>
+    {if:else}
+        <div class="container-fluid bg-primary">
+            <div class="row h-100 align-items-center" style="min-height:350px;">
+                <div class="col-11 col-md-9 col-lg-8 mx-auto py-5 text-center">
+                    <h1 class="text-center display-5 text-white">{layout:main_head}</h1>
+                </div>
+            </div>
+        </div>
+    {/if}
 </header>
 
 {layout:contents}

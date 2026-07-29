@@ -1,12 +1,14 @@
 {page_builder}
 {if page_builder:first && !{page_builder:first name="section_divider"}}
-    <section class="container-xxl bg-white-translucent {if segment_1 !=''}primary-content{if:else}primary-content-home{/if}">
+<section class="container-fluid section">    
+<div class="container py-5">
 {/if}
 
 {page_builder:section_divider}
-    {if page_builder:count != '1'}   </section>{/if}  
+    {if page_builder:count != '1'}   </div></section>{/if}  
     {content}
-        <section class="container-xxl scroll-margin" {if '{content:id}' != ''}id="{content:id}"{/if}>
+    <section class="container-fluid section scroll-margin{if content:class !=''} {content:class}{/if}" {if '{content:id}' != ''}id="{content:id}"{/if}>
+        <div class="container">
     {/content}
 {/page_builder:section_divider}
 
@@ -22,20 +24,23 @@
 
 {page_builder:text_image}
     {content}   
-        <div class="row align-items-start">
+        <div class="row align-items-center">
            
-            <div class="col-12 col-lg-6 h-100 p-0 position-relative {if content:orientation == 'image_right'}order-lg-last{/if}">
-                <picture>
-                    <source media="(max-width:576px)" srcset="{content:image:resize width='576'}"> <!--XS-->
-                    <source media="(max-width:768px)" srcset="{content:image:resize:webp width='690'}"> <!--SM-->
-                    <source media="(max-width:992px)" srcset="{content:image:resize:webp width='990'}"> <!--M-->
-                    <source media="(max-width:1200px)" srcset="{content:image:resize:webp width='885'}"> <!--LG-->
-                    {!--<source media="(max-width:1400px)" srcset="{content:image:resize:webp width='590'}"> <!--XL-->--}
-                    <img src="{content:image:resize:webp width='885'}" alt="{content:image}{description}{/content:image}" title="{content:image}{title}{/content:image}" loading="lazy" class="img-fluid">
-                </picture>
-                
+            <div class="col-7 col-lg-6 p-lg-5 h-100 p-0 position-relative mx-auto {if content:orientation == 'image_right'}order-lg-last{/if}">
+                <div class="">
+                <div class="ratio ratio-1x1 position-relative">
+                    <picture>
+                        <source media="(max-width:576px)" srcset="{content:image:resize width='576'}"> <!--XS-->
+                        <source media="(max-width:768px)" srcset="{content:image:resize:webp width='690'}"> <!--SM-->
+                        <source media="(max-width:992px)" srcset="{content:image:resize:webp width='990'}"> <!--M-->
+                        <source media="(max-width:1200px)" srcset="{content:image:resize:webp width='885'}"> <!--LG-->
+                        {!--<source media="(max-width:1400px)" srcset="{content:image:resize:webp width='590'}"> <!--XL-->--}
+                        <img src="{content:image:resize:webp width='885'}" alt="{content:image}{description}{/content:image}" title="{content:image}{title}{/content:image}" loading="lazy" class="w-100 h-100 position-absolute object-fit-cover overflow-hidden rounded-circle photo-border">
+                    </picture>
+                </div>
+                </div>
             </div>
-            <div class="col-12 col-lg-6 mt-3 mt-lg-0 {if content:orientation == 'image_right'}p-3 pe-lg-5{if:else}ps-3 ps-lg-5{/if}">
+            <div class="col-12 col-lg-6 mt-3 mt-lg-0 text-center text-lg-start {if content:orientation == 'image_right'}p-3 pe-lg-5{if:else}ps-3 ps-lg-5{/if}">
                 {content:text}
             </div>
             
@@ -67,16 +72,18 @@
 {/page_builder:statistics}
 
 {page_builder:testimonial_block}
-    <div class="row align-items-center">
+    <div class="row g-5">
         {content}
             {content:testimonial}
-                <div class="col-12 col-lg-6" data-aos="fade-left"> 
-                    <img src="{content:testimonial:photo}" class="img-fluid"  loading="lazy" alt="" title="">
-                </div>
-                <div class="col-12 col-lg-6 p-5" data-aos="fade-right"> 
-                    <div class="fs-3 mb-3 quote">"{content:testimonial:quote}"</div>
-                    <div class="text-end float-end">~ {content:testimonial:title}<br>
-                    <span class="small">{content:testimonial:credit}</span></div>
+                <div class="col-md-6 col-lg-4 text-center mx-auto"> 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#00aeef" class="bi bi-chat-quote" viewBox="0 0 16 16">
+                    <path d="M2.678 11.894a1 1 0 0 1 .287.801 11 11 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8 8 0 0 0 8 14c3.996 0 7-2.807 7-6s-3.004-6-7-6-7 2.808-7 6c0 1.468.617 2.83 1.678 3.894m-.493 3.905a22 22 0 0 1-.713.129c-.2.032-.352-.176-.273-.362a10 10 0 0 0 .244-.637l.003-.01c.248-.72.45-1.548.524-2.319C.743 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105"/>
+                    <path d="M7.066 6.76A1.665 1.665 0 0 0 4 7.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 0 0 .6.58c1.486-1.54 1.293-3.214.682-4.112zm4 0A1.665 1.665 0 0 0 8 7.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 0 0 .6.58c1.486-1.54 1.293-3.214.682-4.112z"/>
+                    </svg>
+                
+                    <div class="fs-3 mt-3 mb-3 quote">"{content:testimonial:quote}"</div>
+                    
+                    <span class="small">{content:testimonial:credit}</span>
                 </div>
             {/content:testimonial}
         {/content}
@@ -204,6 +211,53 @@
     </div>
 {/page_builder:card_element}
 
-{if page_builder:last && !{page_builder:last name="section_divider"}}</section>{/if}
+{page_builder:impact_circles}
+
+        {content}
+            <div class="row g-5 align-items-center">
+                <div class="col-md-6 col-xl-4">
+                     {content:copy}
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="ratio ratio-1x1 position-relative">
+                        <img src="{content:image:resize:webp width='885'}" alt="{content:image}{description}{/content:image}" title="{content:image}{title}{/content:image}" loading="lazy" class="w-100 h-100 position-absolute object-fit-cover overflow-hidden rounded-circle photo-border">
+                    </div>
+                     
+                </div>
+                <div class="col-md-8 col-xl-4 mx-auto">
+                    <div id="carouselExampleCaptions" class="carousel carousel-dark slide" data-bs-ride="carousel">
+                        <div class="carousel-inner px-5">
+                            {content:quotes}
+                            <div class="carousel-item{if content:quotes:count == '1'} active{/if}">
+                                <div class="h-100 text-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#00aeef" class="bi bi-chat-quote" viewBox="0 0 16 16">
+                                    <path d="M2.678 11.894a1 1 0 0 1 .287.801 11 11 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8 8 0 0 0 8 14c3.996 0 7-2.807 7-6s-3.004-6-7-6-7 2.808-7 6c0 1.468.617 2.83 1.678 3.894m-.493 3.905a22 22 0 0 1-.713.129c-.2.032-.352-.176-.273-.362a10 10 0 0 0 .244-.637l.003-.01c.248-.72.45-1.548.524-2.319C.743 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105"/>
+                                    <path d="M7.066 6.76A1.665 1.665 0 0 0 4 7.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 0 0 .6.58c1.486-1.54 1.293-3.214.682-4.112zm4 0A1.665 1.665 0 0 0 8 7.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 0 0 .6.58c1.486-1.54 1.293-3.214.682-4.112z"/>
+                                    </svg>
+                                    <div class="fs-4 mt-3">{content:quotes:quote}</div>
+                                    <div class="mt-3">{content:quotes:credit}</div>
+                                </div>
+                            </div>
+                    {/content:quotes}
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+                    </div>
+                </div>
+            </div>
+        {/content}
+    {/page_builder:impact_circles}
+
+{if page_builder:last && !{page_builder:last name="section_divider"}}</div></section>{/if}
 {/page_builder}
 
+
+
+
+    

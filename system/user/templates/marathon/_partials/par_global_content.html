@@ -2,19 +2,20 @@
 {layout:set name="copyright"}{copyright}{/layout:set}
 {layout:set name="social"}
     {social_media}
-        <li class="nav-item"><a href="{social_media:address}" class="nav-link link-secondary" 
-            alt="{social_media:network}" title="{social_media:network}">
-            {social_media:icon}
-        </a></li>
+        <li class="nav-item">
+            <a href="{social_media:address}" class="nav-link link-secondary" aria-describedby="opens a new tab" aria-label="Click here to go to {social_media:address}" target="_blank">
+                <img src="{social_media:icon}" class="" height="36px" width="36px" alt="Clicking this icon takes you to {social_media:network}">
+            </a>
+        </li>
     {/social_media}
 {/layout:set}
-
+{layout:set name="head_logo"}{footer_logo}{/layout:set} 
 {layout:set name="footer_logo"}{footer_logo}{/layout:set} 
 {layout:set name="footer_logo_alt"}{footer_logo}{description}{/footer_logo} {/layout:set} 
 {layout:set name="footer_logo_title"}{footer_logo}{title}{/footer_logo}{/layout:set} 
 {layout:set name="address"}{address}{/layout:set} 
 {layout:set name="contact_email"}{contact_email}{/layout:set} 
-
+{layout:set name="current_giving"}{current_giving}{/layout:set}
 {layout:set name="footer_menu_1"}
 {footer_menu_1}
         <a href="{footer_menu_1:page}" class="link-secondary"> {footer_menu_1:link_text}</a> | 
@@ -37,8 +38,8 @@
 
 {layout:set name="affiliations"}
     {affiliations}
-        <div class="col-6 col-md-3 col-xl-2">
-            <img src="{affiliations:file:resize:webp width='200px'}" class="img-fluid" alt="{affiliations:alt_text}" title="{affiliations:title}" loading="lazy">
+        <div class="col-6 col-md-4 col-xl-3">
+            <img src="{affiliations:file:resize:webp width='500px'}" class="img-fluid" alt="{affiliations:alt_text}" title="{affiliations:title}" loading="lazy">
         </div>
     {/affiliations}
 {/layout:set}
