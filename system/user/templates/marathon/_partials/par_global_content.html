@@ -15,7 +15,10 @@
 {layout:set name="footer_logo_title"}{footer_logo}{title}{/footer_logo}{/layout:set} 
 {layout:set name="address"}{address}{/layout:set} 
 {layout:set name="contact_email"}{contact_email}{/layout:set} 
-{layout:set name="current_giving"}{current_giving}{/layout:set}
+{layout:set name="current_giving"}{current_giving:currency}{/layout:set}
+{layout:set name="percentage"}
+{exp:mx_calc expression="round({current_giving}/2500000*100)"}%
+{/layout:set}
 {layout:set name="footer_menu_1"}
 {footer_menu_1}
         <a href="{footer_menu_1:page}" class="link-secondary"> {footer_menu_1:link_text}</a> | 
